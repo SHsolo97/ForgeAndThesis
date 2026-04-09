@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   CSS Custom Properties
+───────────────────────────────────────────── */
+:root {
+  --color-obsidian: #0d1117;
+  --color-ivory: #f5f1eb;
+  --color-gold: #c9a84c;
+  --color-gold-light: #d4b86a;
+  --color-gold-dark: #a8872e;
+  --color-steel-blue: #4a6fa5;
+  --color-charcoal: #2d2d2d;
+  --color-dark-surface: #161b22;
+  --color-dark-border: #30363d;
+
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-lora);
+  --font-mono: var(--font-jetbrains);
+}
+
+/* ─────────────────────────────────────────────
+   Base Resets & Defaults
+───────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-ivory);
+  font-family: var(--font-lora), Georgia, serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─────────────────────────────────────────────
+   Custom Scrollbar
+───────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dark);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold-dark) var(--color-obsidian);
+}
+
+/* ─────────────────────────────────────────────
+   Neural / Circuit Grid Pattern
+───────────────────────────────────────────── */
+.neural-pattern {
+  background-image:
+    linear-gradient(rgba(201, 168, 76, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 168, 76, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.neural-pattern-dense {
+  background-image:
+    linear-gradient(rgba(201, 168, 76, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 168, 76, 0.04) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* ─────────────────────────────────────────────
+   Typography Utilities
+───────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-lora), Georgia, serif;
+}
+
+.font-ui {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.font-data {
+  font-family: var(--font-jetbrains), monospace;
+}
+
+/* Gold text gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #c9a84c 0%, #d4b86a 50%, #c9a84c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─────────────────────────────────────────────
+   Gold Underline Decoration
+───────────────────────────────────────────── */
+.gold-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.gold-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #c9a84c, #d4b86a, #c9a84c);
+}
+
+/* ─────────────────────────────────────────────
+   Animation Delays
+───────────────────────────────────────────── */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* ─────────────────────────────────────────────
+   Animated Elements (start hidden)
+───────────────────────────────────────────── */
+.animate-fade-in-up,
+.animate-fade-in,
+.animate-slide-in-left {
+  opacity: 0;
+}
+
+/* ─────────────────────────────────────────────
+   Card Base Styles
+───────────────────────────────────────────── */
+.card-base {
+  background-color: var(--color-dark-surface);
+  border: 1px solid var(--color-dark-border);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.card-base:hover {
+  border-color: rgba(201, 168, 76, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ─────────────────────────────────────────────
+   Gold CTA Button
+───────────────────────────────────────────── */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-gold);
+  color: var(--color-obsidian);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.025em;
+  padding: 12px 24px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  text-decoration: none;
+}
+
+.btn-gold:hover {
+  background-color: var(--color-gold-light);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: transparent;
+  color: var(--color-gold);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.025em;
+  padding: 12px 24px;
+  border-radius: 6px;
+  border: 1px solid var(--color-gold);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-ghost:hover {
+  background-color: rgba(201, 168, 76, 0.1);
+  transform: translateY(-1px);
+}
+
+/* ─────────────────────────────────────────────
+   Selection Color
+───────────────────────────────────────────── */
+::selection {
+  background-color: rgba(201, 168, 76, 0.25);
+  color: var(--color-ivory);
+}
+
+/* ─────────────────────────────────────────────
+   Focus Styles
+───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─────────────────────────────────────────────
+   Horizontal Rule
+───────────────────────────────────────────── */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-dark-border);
+}
+
+/* ─────────────────────────────────────────────
+   Prose overrides for long-form content
+───────────────────────────────────────────── */
+.prose-fandt h1,
+.prose-fandt h2,
+.prose-fandt h3 {
+  font-family: var(--font-playfair), Georgia, serif;
+  color: var(--color-ivory);
+}
+
+.prose-fandt p {
+  font-family: var(--font-lora), Georgia, serif;
+  color: rgba(245, 241, 235, 0.8);
+}
+
+.prose-fandt strong {
+  color: var(--color-ivory);
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────
+   Horizontal scroll on mobile
+───────────────────────────────────────────── */
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-x::-webkit-scrollbar {
+  height: 3px;
+}
